@@ -1,0 +1,658 @@
+/* ============================================
+   RYLEE SIMS — Personal Website
+   ============================================ */
+
+:root {
+  --cream: #faf7f5;
+  --off-white: #f5f0ee;
+  --light-pink: #f5e6e8;
+  --pink: #e8c4c8;
+  --rose: #c9919a;
+  --dark-rose: #9e6270;
+  --text: #3d3030;
+  --text-light: #9a8080;
+  --white: #ffffff;
+  --border: #eddcdc;
+  --shadow: rgba(157, 100, 112, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background-color: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+/* ---- NAVIGATION ---- */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 4rem;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  color: var(--dark-rose);
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-light);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--dark-rose);
+}
+
+/* ---- BUTTONS ---- */
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  background: var(--rose);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 30px;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn:hover {
+  background: var(--dark-rose);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--rose);
+  color: var(--rose);
+}
+
+.btn-outline:hover {
+  background: var(--rose);
+  color: var(--white);
+}
+
+.link-arrow {
+  color: var(--rose);
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+
+.link-arrow:hover {
+  color: var(--dark-rose);
+}
+
+.divider {
+  width: 45px;
+  height: 2px;
+  background: var(--pink);
+  margin: 1.4rem 0;
+}
+
+.divider.center {
+  margin: 1.4rem auto;
+}
+
+/* ---- HERO ---- */
+
+.hero {
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(155deg, var(--white) 0%, var(--light-pink) 55%, var(--pink) 100%);
+  padding: 4rem 2rem 6rem;
+  position: relative;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 90px;
+  background: linear-gradient(to bottom, transparent, var(--cream));
+}
+
+.hero-content {
+  max-width: 680px;
+}
+
+.hero-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 0.6rem;
+}
+
+.hero-title {
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  line-height: 1.05;
+  color: var(--text);
+  margin-bottom: 1.2rem;
+}
+
+.hero-tagline {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5rem;
+}
+
+/* ---- IMAGE GRID (HOME) ---- */
+
+.image-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  grid-template-rows: 360px;
+  gap: 1rem;
+  padding: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.grid-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.grid-item:hover img {
+  transform: scale(1.06);
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(158, 98, 112, 0.65), transparent 55%);
+  display: flex;
+  align-items: flex-end;
+  padding: 1.4rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.grid-item:hover .grid-overlay {
+  opacity: 1;
+}
+
+.grid-overlay span {
+  color: var(--white);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+}
+
+/* ---- ABOUT SNIPPET ---- */
+
+.about-snippet {
+  padding: 5rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-snippet .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-text h2 {
+  font-size: 2.4rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.about-text p {
+  color: var(--text-light);
+  font-size: 0.97rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.85;
+}
+
+.about-image {
+  display: flex;
+  justify-content: center;
+}
+
+.about-image img {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* ---- PASSIONS PREVIEW ---- */
+
+.passions-preview {
+  background: var(--white);
+  padding: 5rem 4rem;
+  text-align: center;
+}
+
+.passions-preview h2 {
+  font-size: 2.4rem;
+  margin-bottom: 3rem;
+}
+
+.passion-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 880px;
+  margin: 0 auto 3rem;
+}
+
+.passion-card {
+  background: var(--cream);
+  border-radius: 16px;
+  padding: 2.5rem 1.8rem;
+  border: 1px solid var(--border);
+  transition: box-shadow 0.25s, transform 0.25s;
+  text-align: left;
+}
+
+.passion-card:hover {
+  box-shadow: 0 10px 35px var(--shadow);
+  transform: translateY(-5px);
+}
+
+.passion-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--rose);
+  background: var(--light-pink);
+  padding: 0.25rem 0.85rem;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+
+.passion-card h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.7rem;
+  color: var(--text);
+}
+
+.passion-card p {
+  color: var(--text-light);
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+/* ---- PAGE HEADER ---- */
+
+.page-header {
+  background: linear-gradient(135deg, var(--white), var(--light-pink));
+  padding: 5rem 4rem 4rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--text);
+  margin-bottom: 0.8rem;
+}
+
+.page-header p {
+  color: var(--text-light);
+  font-size: 0.97rem;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ---- STORY PAGE ---- */
+
+.story-section {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 5rem 2rem 6rem;
+}
+
+.story-lead {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--rose);
+  margin-bottom: 2rem;
+  line-height: 1.65;
+}
+
+.story-section p {
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.95;
+  margin-bottom: 1.6rem;
+}
+
+.story-photo {
+  margin: 3rem 0;
+  text-align: center;
+}
+
+.story-photo img {
+  max-width: 280px;
+  width: 100%;
+  border-radius: 14px;
+}
+
+.story-photo-pair {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.story-photo-pair img {
+  max-width: 200px;
+  width: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+  aspect-ratio: 3/4;
+}
+
+/* ---- PHOTOS PAGE ---- */
+
+.photos-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 280px;
+  gap: 1.2rem;
+}
+
+.photo-grid-item {
+  background: var(--light-pink);
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+.photo-grid-item.tall {
+  grid-row: span 2;
+}
+
+.photo-grid-item:hover {
+  box-shadow: 0 8px 28px var(--shadow);
+  transform: translateY(-3px);
+}
+
+.photo-grid-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-grid-item .caption {
+  position: absolute;
+  bottom: 0.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 0.3rem 0.85rem;
+  border-radius: 20px;
+  font-size: 0.73rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.photo-grid-item:hover .caption {
+  opacity: 1;
+}
+
+/* ---- PASSIONS PAGE ---- */
+
+.passions-section {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 5rem 4rem 6rem;
+}
+
+.passion-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.5rem;
+  align-items: center;
+  margin-bottom: 6rem;
+  padding-bottom: 6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.passion-block:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.passion-block.reverse .passion-block-image {
+  order: -1;
+}
+
+.passion-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose);
+  background: var(--light-pink);
+  padding: 0.28rem 0.9rem;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+
+.passion-block-text h2 {
+  font-size: 2.1rem;
+  margin-bottom: 0.3rem;
+  color: var(--text);
+}
+
+.passion-block-text p {
+  color: var(--text-light);
+  font-size: 0.97rem;
+  line-height: 1.9;
+  margin-bottom: 1rem;
+}
+
+.passion-block-image {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+
+.passion-block-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+
+.passion-block-image:hover img {
+  transform: scale(1.04);
+}
+
+/* ---- FOOTER ---- */
+
+footer {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-light);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+}
+
+/* ---- RESPONSIVE ---- */
+
+@media (max-width: 900px) {
+  nav {
+    padding: 1.2rem 2rem;
+  }
+
+  .nav-links {
+    gap: 1.5rem;
+  }
+
+  .image-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 240px 240px;
+    padding: 2rem;
+  }
+
+  .grid-item.large {
+    grid-column: 1 / -1;
+  }
+
+  .about-snippet {
+    padding: 4rem 2rem;
+  }
+
+  .about-snippet .container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .about-image {
+    order: -1;
+  }
+
+  .passions-preview {
+    padding: 4rem 2rem;
+  }
+
+  .passion-cards {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .passion-block {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .passion-block.reverse .passion-block-image {
+    order: 0;
+  }
+
+  .passions-section {
+    padding: 3rem 2rem;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 220px;
+  }
+
+  .photos-section {
+    padding: 3rem 2rem;
+  }
+
+  .page-header {
+    padding: 3.5rem 2rem 3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+  }
+
+  .nav-links {
+    gap: 1.2rem;
+  }
+
+  .hero-title {
+    font-size: 3.2rem;
+  }
+
+  .image-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 260px);
+    padding: 1.5rem;
+  }
+
+  .grid-item.large {
+    grid-column: 1;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 180px;
+  }
+
+  .photo-grid-item.tall {
+    grid-row: span 1;
+  }
+
+  .story-section {
+    padding: 3rem 1.5rem 4rem;
+  }
+}
